@@ -47,6 +47,22 @@ button{font:inherit;cursor:pointer}
 @keyframes door-pulse{0%,100%{box-shadow:0 0 22px rgba(255,204,114,.42),inset 0 0 14px rgba(255,226,162,.25)}50%{box-shadow:0 0 36px rgba(255,216,134,.78),inset 0 0 22px rgba(255,236,182,.42)}}
 @keyframes gate-shake{0%,100%{transform:translateX(0)}22%{transform:translateX(-8px)}48%{transform:translateX(7px)}72%{transform:translateX(-5px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gate-card.is-loading > :not(.bell-loader):not(.gate-foot){display:none}
+.bell-loader{padding:6px 4px 0}
+.bell-loader[hidden]{display:none}
+.bells{display:block;width:164px;max-width:80%;height:auto;margin:0 auto 8px;overflow:visible;filter:drop-shadow(0 5px 3px #9c542423)}
+.bell-pair{transform-origin:100px 28px;animation:ring-pair 1.9s ease-in-out infinite}
+.twinkle{animation:bell-twinkle 1.45s ease-in-out infinite alternate}
+.bell-title{font:500 20px Georgia,'Songti SC',SimSun,serif;color:#553f2c;letter-spacing:2px}
+.bell-track{height:12px;border-radius:18px;margin:23px auto 11px;width:91%;background:#ecdfca;border:1px solid #d8bf99;box-shadow:inset 0 1px 3px #9b5f1a23;padding:2px}
+.bell-fill{height:100%;position:relative;width:0%;background:linear-gradient(90deg,#245943,#488366 75%,#82a46f);border-radius:12px;transition:width .24s ease-out}
+.bell-fill::after{content:'✦';position:absolute;right:-7px;top:50%;transform:translateY(-50%);font:20px/1 Georgia;color:#ffda69;text-shadow:0 0 2px #8e5510,0 0 6px #ffcd42}
+.bell-percent{font:600 17px Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#365c45}
+@keyframes ring-pair{0%,52%,100%{transform:rotate(0)}12%{transform:rotate(-10deg)}26%{transform:rotate(9deg)}40%{transform:rotate(-5deg)}}
+@keyframes bell-twinkle{from{opacity:.36}to{opacity:1}}
+@media(max-height:450px){.entry-gate{overflow-y:auto;place-items:safe center}.bells{width:108px}.gate-card{padding-block:20px}.bell-track{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.bell-pair,.twinkle{animation:none}.bell-fill{transition:none}}
+
 </style>
 </head>
 <body class="gate-locked">
@@ -55,13 +71,50 @@ button{font:inherit;cursor:pointer}
   <div class="gate-crest" aria-hidden="true">✧</div>
   <div class="gate-eyebrow">DECEMBER 25 · TWENTY ONE</div>
   <h2 id="gateHeading">推开小屋的门之前</h2>
-  <p class="gate-question">这场圣诞生日派对在几月几日？</p>
+  <p class="gate-question">请问小屋主人的生日在农历什么时候？</p>
   <form id="gateForm" class="gate-form" autocomplete="off">
-   <label class="sr-only" for="gateAnswer">请输入圣诞节的日期</label>
+   <label class="sr-only" for="gateAnswer">请输入农历生日答案</label>
    <input id="gateAnswer" class="gate-input" type="text" inputmode="decimal" placeholder="格式如：1.1" autocomplete="off" spellcheck="false" required>
    <p id="gateError" class="gate-error" role="alert" aria-live="polite"></p>
    <button type="submit" class="gate-submit" id="gateSubmit">确认进入</button>
   </form>
+  <div id="bellLoader" class="bell-loader" hidden>
+  <svg class="bells" aria-hidden="true" viewBox="0 0 200 136" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="brass"><stop stop-color="#a65312"/><stop offset=".19" stop-color="#df8b24"/><stop offset=".38" stop-color="#ffe68d"/><stop offset=".52" stop-color="#ffce50"/><stop offset=".8" stop-color="#d77918"/><stop offset="1" stop-color="#9d4815"/></linearGradient>
+      <linearGradient id="satin" x2=".25" y2="1"><stop stop-color="#ff7360"/><stop offset=".4" stop-color="#db302e"/><stop offset="1" stop-color="#931530"/></linearGradient>
+      <radialGradient id="clapper" cx=".37" cy=".25" r=".73"><stop stop-color="#fff0ac"/><stop offset=".53" stop-color="#efa330"/><stop offset="1" stop-color="#a44c16"/></radialGradient>
+      <g id="goldBell" stroke="#974818" stroke-linejoin="round" stroke-width="1.6">
+        <circle cy="3" r="7" fill="none" stroke-width="4" stroke="#c07a24"/>
+        <path d="M-32 62Q-21 55-21 32Q-21 8 0 8Q21 8 21 32Q21 55 32 62Z" fill="url(#brass)"/>
+        <path d="M-20 35Q0 29 20 35M-22 49Q0 43 22 49" stroke="#b36118" fill="none"/>
+        <path d="M-20 36Q0 30 20 36M-22 50Q0 44 22 50" stroke="#fff3a1" fill="none"/>
+        <path d="M-13 29Q-12 17-2 15" fill="none" stroke="#fff1b2" stroke-width="4" stroke-linecap="round"/>
+        <path fill="#fff1a3" stroke="none" d="m0 34 1.9 4.6L6 40l-4.1 1.4L0 46l-1.9-4.6L-6 40l4.1-1.4Z"/>
+        <ellipse cy="63" rx="33" ry="9" fill="#7d371e" stroke="#b36319" stroke-width="3"/>
+        <circle cy="65" r="9" fill="url(#clapper)"/>
+        <path d="M-33 64Q-31 55 0 55T33 64Q0 55-33 64" fill="#ffda6c" stroke="#ffdc7c" stroke-width="2"/>
+      </g>
+      <path id="shine" fill="#d19736" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/>
+    </defs>
+    <g class="twinkle"><use href="#shine" x="30" y="43"/><use href="#shine" x="164" y="27"/><use href="#shine" x="177" y="82"/><use href="#shine" x="95" y="119"/></g>
+    <g class="bell-pair">
+      <path d="M98 35Q65 65 39 48L45 64 30 70Q71 80 101 42Q123 82 170 66L154 60 158 45Q135 64 98 35Z" fill="url(#satin)" stroke="#9e1823" stroke-width="1.5"/>
+      <g transform="translate(88 40) rotate(25)"><use href="#goldBell"/></g>
+      <g transform="translate(112 40) rotate(-25)"><use href="#goldBell"/></g>
+      <g fill="url(#satin)" stroke="#98142b" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M100 32C68 1 54 7 52 22C47 53 63 54 100 38C132 56 154 50 148 20C145 4 127 7 100 32Z"/>
+        <path d="M96 36Q68 27 59 39Q54 49 77 45L96 38M104 37Q137 24 141 41Q141 52 105 39" fill="#92122b"/>
+        <path d="M93 26Q100 23 107 27Q112 34 107 43Q100 48 92 43Q88 33 93 26Z"/>
+      </g>
+      <path d="M57 24Q60 6 82 23M120 23Q140 7 143 22M96 30L102 29" stroke="#ffaf8a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+    </g>
+  </svg>
+  <div class="bell-title" id="bellTitle" role="status">正在点亮小屋</div>
+  <div class="bell-track" role="progressbar" aria-label="小屋加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bell-fill"></div></div>
+  <div class="bell-percent" aria-hidden="true">0%</div>
+</div>
+
   <div class="gate-foot">✧ 雪夜小屋 · 生日派对</div>
  </div>
  <div class="gate-arrival hidden" id="gateArrival">
@@ -89,7 +142,6 @@ window.__VAULT_URLS__ = Object.create(null);
   const doorBtn = document.getElementById('gateDoorBtn');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let vaultBufferPromise = null;
   let stage = 'password';
   let unlockedTitle = '生日小屋 · 21';
   let rafId = null, lastTime = 0, elapsed = 0, smokeSpawn = 0;
@@ -98,74 +150,135 @@ window.__VAULT_URLS__ = Object.create(null);
   const extImg = new Image();
   let extLoaded = false;
 
-  const normalize = raw => String(raw || '').trim().replace(/^1225$/, '12.25').replace(/[。．·\s]+/g, '.');
-
-  const invite = location.hash.slice(1);
+    const packs={"vault": {"hash": "93be1cf1b6c52af5", "size": 118870}, "room": {"hash": "bbc7b61ebea7b4f0", "size": 270066}, "cast": {"hash": "c6413715eaf14737", "size": 400766}, "snow": {"hash": "3ef7e93ebe971b7f", "size": 124396}, "party": {"hash": "c30d9f0358579dec", "size": 318859}, "album": {"hash": "c311332fd75c4082", "size": 492765}}, credentials={"salt": "gLrD6r3UGxtv/yViVfP3OQ==", "iterations": 180000, "keys": ["Bjr2aR7AIgNKl750+Xj6xRZdU6H5OznSwWAcYOh5AkekmCJUoaLNzKt//ompDOb2thlosIcqA9pvqrPh", "FrWcw1/eGyr4clySldQPcclqSFx75ruhsU2MlZWsT9GxrIPXQXMBBvd9IFC1Tm4EWp5AR87qn3n8BASE"]};
+  const normalize=raw=>String(raw||'').normalize('NFKC').trim()
+    .replace(/日$/,'').replace(/[月。·\s/-]+/g,'.').replace(/^(\d\d)(\d\d)$/,'$1.$2');
+  const invite=location.hash.slice(1);
   window.addEventListener('hashchange',()=>location.reload());
-  if (!/^[A-Za-z0-9_-]{27}$/.test(invite)) {
+  if(!/^[A-Za-z0-9_-]{27}$/.test(invite)){
     document.getElementById('gateHeading').textContent='请使用完整的邀请链接';
     card.querySelector('.gate-question').textContent='链接末尾的邀请信息不完整，请从原消息重新打开。';
-    form.hidden=true;
-    form.style.display='none';
-    return;
+    form.style.display='none';return;
   }
 
-  let loadingLabel='正在准备小屋…';
-  function fetchVault() {
-    if (!vaultBufferPromise) {
-      vaultBufferPromise = fetch('vault.bin?v=aec7780c7a', { cache: 'no-cache' }).then(async r => {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        if (!r.body || !r.body.getReader) return r.arrayBuffer();
-        const reader=r.body.getReader(), total=Number(r.headers.get('content-length'));
-        const chunks=[];
-        let received=0;
-        for (;;) {
-          const {value,done}=await reader.read();
-          if (done) break;
-          chunks.push(value);
-          received+=value.byteLength;
-          loadingLabel='正在加载小屋 · '+(total ? Math.min(100,Math.floor(received/total*100))+'%' : (received/1048576).toFixed(1)+' MB');
-          if (submitBtn.disabled) submitBtn.textContent=loadingLabel;
+  const loader=document.getElementById('bellLoader');
+  const initial=['vault','room','cast','snow'];
+  const bytes=Object.create(null), requests=new Map(), decoded=new Map();
+  const total=initial.reduce((sum,id)=>sum+packs[id].size,0);
+  let contentKey=null;
+  function progress(n,label){
+    loader.querySelector('.bell-track').setAttribute('aria-valuenow',n);
+    loader.querySelector('.bell-fill').style.width=n+'%';
+    loader.querySelector('.bell-percent').textContent=n+'%';
+    if(label)document.getElementById('bellTitle').textContent=label;
+  }
+  function received(id,n){
+    bytes[id]=n;
+    if(stage!=='loading'||!initial.includes(id))return;
+    const count=initial.reduce((sum,k)=>sum+(bytes[k]||0),0);
+    progress(Math.min(97,Math.floor(count*97/total)),'正在点亮小屋');
+  }
+  async function download(id){
+    const spec=packs[id],ctrl=new AbortController();
+    let timer;
+    const arm=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),30000)};
+    arm();
+    try{
+      const r=await fetch(id+'.bin?v='+spec.hash,{cache:'force-cache',signal:ctrl.signal});
+      if(!r.ok)throw Error('HTTP '+r.status);
+      let data;
+      if(!r.body?.getReader){data=new Uint8Array(await r.arrayBuffer());}
+      else{
+        const reader=r.body.getReader();let offset=0;
+        data=new Uint8Array(spec.size);
+        for(;;){
+          const {value,done}=await reader.read();if(done)break;
+          arm();data.set(value,offset);offset+=value.byteLength;received(id,offset);
         }
-        return new Blob(chunks).arrayBuffer();
-      }).catch(err=>{vaultBufferPromise=null; loadingLabel='正在重新加载…'; throw err;});
-    }
-    return vaultBufferPromise;
+        if(offset!==spec.size)throw Error('Truncated package');
+      }
+      if(data.length!==spec.size)throw Error('Unexpected package size');
+      received(id,data.length);return data;
+    }finally{clearTimeout(timer)}
   }
-
-  async function decryptVault(password) {
-    const buf = await fetchVault();
-    submitBtn.textContent = '正在核对…';
-    const view = new DataView(buf);
-    if (buf.byteLength < 36) throw new Error('Invalid vault');
-    const magic = String.fromCharCode(view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3));
-    if (magic !== 'BGV1') throw new Error('Invalid vault header');
-    const iterations = view.getUint32(4, false);
-    const salt = new Uint8Array(buf, 8, 16);
-    const nonce = new Uint8Array(buf, 24, 12);
-    const ciphertext = new Uint8Array(buf, 36);
-
-    const enc = new TextEncoder();
-    const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-    const aesKey = await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
-      baseKey,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['decrypt']
-    );
-    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, aesKey, ciphertext);
-    const pView = new DataView(plainBuf);
-    const jsonLen = pView.getUint32(0, false);
-    const manifest = JSON.parse(new TextDecoder().decode(new Uint8Array(plainBuf, 4, jsonLen)));
-    const blobStart = 4 + jsonLen;
-
-    for (const file of manifest.files) {
-      const slice = new Uint8Array(plainBuf, blobStart + file.offset, file.length);
-      window.__VAULT_URLS__[file.path] = URL.createObjectURL(new Blob([slice], { type: file.mime }));
-    }
-    return manifest;
+  function fetchPack(id){
+    if(!requests.has(id))requests.set(id,download(id).catch(err=>{
+      requests.delete(id);bytes[id]=0;throw err;
+    }));
+    return requests.get(id);
   }
+  const unbase=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+  async function checkDate(val){
+    const root=await crypto.subtle.importKey('raw',new TextEncoder().encode(invite+':'+val),'PBKDF2',false,['deriveKey']);
+    const wrapping=await crypto.subtle.deriveKey({name:'PBKDF2',salt:unbase(credentials.salt),iterations:credentials.iterations,hash:'SHA-256'},root,{name:'AES-GCM',length:256},false,['decrypt']);
+    for(const encoded of credentials.keys){
+      const data=unbase(encoded);
+      try{
+        const key=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},wrapping,data.slice(12));
+        return await crypto.subtle.importKey('raw',key,'AES-GCM',false,['decrypt']);
+      }catch(e){if(e.name!=='OperationError')throw e}
+    }
+    return null;
+  }
+  async function unpack(id){
+    const buf=await fetchPack(id);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12),additionalData:new TextEncoder().encode(id)},contentKey,buf.subarray(12));
+    const len=new DataView(plain).getUint32(0,false);
+    const manifest=JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,len)));
+    for(const file of manifest.files){
+      const data=new Uint8Array(plain,4+len+file.offset,file.length);
+      window.__VAULT_URLS__[file.path]=URL.createObjectURL(new Blob([data],{type:file.mime}));
+    }
+    requests.delete(id);return manifest;
+  }
+  function loadPack(id){
+    if(!decoded.has(id))decoded.set(id,unpack(id).catch(err=>{
+      decoded.delete(id);requests.delete(id);bytes[id]=0;throw err;
+    }));
+    return decoded.get(id);
+  }
+  window.loadPartyPack=loadPack;
+  function resetGate(msg){
+    stage='password';loader.hidden=true;card.classList.remove('is-loading');
+    submitBtn.disabled=false;submitBtn.textContent='确认进入';showError(msg);
+  }
+  async function submitDate(e){
+    e.preventDefault();
+    if(stage!=='password')return;
+    const val=normalize(input.value);
+    if(!val)return showError('请输入日期，例如 1.1');
+    input.blur();errorEl.textContent='';stage='checking';submitBtn.disabled=true;
+    submitBtn.textContent='正在核对…';
+    try{
+      if(!window.crypto?.subtle)return resetGate('请用支持安全连接的浏览器打开完整链接。');
+      contentKey=await checkDate(val);
+      if(!contentKey)return resetGate('日期不对，再想一想吧（格式如 1.1）。');
+      stage='loading';loader.hidden=false;card.classList.remove('shake');card.classList.add('is-loading');
+      received('vault',bytes.vault||0);
+      const [manifest]=await Promise.all(initial.map(loadPack));
+      progress(98,'正在点亮小屋');
+      extImg.src=window.__VAULT_URLS__['assets/snowy-cottage-exterior.webp'];
+      await extImg.decode();extLoaded=true;
+      mountCottage(manifest);
+      await window.cottageReady;
+      progress(100,'小屋亮灯啦');
+      if(!reducedMotion)await new Promise(resolve=>setTimeout(resolve,290));
+      showExteriorDoor();
+      loadPack('party').catch(()=>{});
+      loadPack('album').catch(()=>{});
+    }catch(err){
+      if(document.querySelector('#game')){
+        document.getElementById('bellTitle').textContent='加载中断，请刷新重试';
+        return;
+      }
+      resetGate('小屋加载中断，请检查网络后重新进入。');
+    }
+  }
+  form.addEventListener('submit',submitDate);
+  input.addEventListener('input',()=>{errorEl.textContent=''});
+  for(const id of initial)fetchPack(id).catch(()=>{});
+  requestAnimationFrame(()=>input.focus({preventScroll:true}));
+
 
   function showError(msg) {
     errorEl.textContent = msg;
@@ -333,8 +446,6 @@ window.__VAULT_URLS__ = Object.create(null);
 
   function showExteriorDoor() {
     stage = 'door';
-    extImg.src = window.__VAULT_URLS__['assets/snowy-cottage-exterior.webp'];
-    extImg.decode().then(() => { extLoaded = true; }).catch(() => {});
     initArrivalParticles(window.innerWidth, window.innerHeight);
     elapsed = 0; smokeSpawn = 0; lastTime = performance.now();
 
@@ -374,33 +485,6 @@ window.__VAULT_URLS__ = Object.create(null);
 
   doorBtn.addEventListener('click', enterCottage);
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (stage !== 'password') return;
-    const val = normalize(input.value);
-    if (!val) { showError('请先输入答案哦（格式如 1.1）'); return; }
-    submitBtn.disabled = true;
-    submitBtn.textContent = loadingLabel;
-    errorEl.textContent = '';
-    try {
-      const manifest = await decryptVault(invite + ':' + val);
-      mountCottage(manifest);
-      showExteriorDoor();
-    } catch (_) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = '确认进入';
-      if(!vaultBufferPromise) submitBtn.textContent='重新加载';
-      showError(!vaultBufferPromise?'未能加载小屋，请检查网络后点按钮重试。':'再想想圣诞节的日期吧（格式如 1.1）');
-    }
-  });
-
-  input.addEventListener('input', () => {
-    if (errorEl.textContent) errorEl.textContent = '';
-  });
-
-  // Pre-fetch encrypted blob quietly in background
-  fetchVault().catch(() => {});
-  requestAnimationFrame(() => input.focus({ preventScroll: true }));
 })();
 </script>
 </body>
