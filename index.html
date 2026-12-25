@@ -47,21 +47,63 @@ button{font:inherit;cursor:pointer}
 @keyframes door-pulse{0%,100%{box-shadow:0 0 22px rgba(255,204,114,.42),inset 0 0 14px rgba(255,226,162,.25)}50%{box-shadow:0 0 36px rgba(255,216,134,.78),inset 0 0 22px rgba(255,236,182,.42)}}
 @keyframes gate-shake{0%,100%{transform:translateX(0)}22%{transform:translateX(-8px)}48%{transform:translateX(7px)}72%{transform:translateX(-5px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.gate-card.is-loading > :not(.bell-loader):not(.gate-foot){display:none}
-.bell-loader{padding:6px 4px 0}
-.bell-loader[hidden]{display:none}
-.bells{display:block;width:164px;max-width:80%;height:auto;margin:0 auto 8px;overflow:visible;filter:drop-shadow(0 5px 3px #9c542423)}
-.bell-pair{transform-origin:100px 28px;animation:ring-pair 1.9s ease-in-out infinite}
-.twinkle{animation:bell-twinkle 1.45s ease-in-out infinite alternate}
-.bell-title{font:500 20px Georgia,'Songti SC',SimSun,serif;color:#553f2c;letter-spacing:2px}
-.bell-track{height:12px;border-radius:18px;margin:23px auto 11px;width:91%;background:#ecdfca;border:1px solid #d8bf99;box-shadow:inset 0 1px 3px #9b5f1a23;padding:2px}
-.bell-fill{height:100%;position:relative;width:0%;background:linear-gradient(90deg,#245943,#488366 75%,#82a46f);border-radius:12px;transition:width .24s ease-out}
-.bell-fill::after{content:'✦';position:absolute;right:-7px;top:50%;transform:translateY(-50%);font:20px/1 Georgia;color:#ffda69;text-shadow:0 0 2px #8e5510,0 0 6px #ffcd42}
-.bell-percent{font:600 17px Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#365c45}
-@keyframes ring-pair{0%,52%,100%{transform:rotate(0)}12%{transform:rotate(-10deg)}26%{transform:rotate(9deg)}40%{transform:rotate(-5deg)}}
-@keyframes bell-twinkle{from{opacity:.36}to{opacity:1}}
-@media(max-height:450px){.entry-gate{overflow-y:auto;place-items:safe center}.bells{width:108px}.gate-card{padding-block:20px}.bell-track{margin-top:14px}}
-@media(prefers-reduced-motion:reduce){.bell-pair,.twinkle{animation:none}.bell-fill{transition:none}}
+.gate-card.is-loading > :not(.cottage-loader):not(.gate-foot){display:none}
+.cottage-loader{padding:10px 0 0}
+.cottage-loader[hidden]{display:none}
+.load-title{font:500 20px Georgia,'Songti SC',SimSun,serif;color:#553f2c;letter-spacing:2px}
+.load-track{height:12px;border-radius:18px;margin:128px auto 18px;width:calc(100% - 66px);background:#ecdfca;border:1px solid #d8bf99;box-shadow:inset 0 1px 3px #9b5f1a23;padding:2px}
+.load-fill{height:100%;position:relative;width:0%;background:linear-gradient(90deg,#245943,#488366 75%,#82a46f);border-radius:12px;transition:width .24s ease-out}
+.load-percent{font:600 17px Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#365c45}
+.penguin{--beat:1.72s;position:absolute;display:block;width:clamp(80px,24vw,104px);height:auto;left:100%;bottom:calc(100% + 1px);transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 2px 1px #70401926);pointer-events:none}
+.penguin g,.penguin path{transform-box:view-box}
+.shuffle{transform-origin:64px 101px;animation:shuffle var(--beat) ease-in-out infinite}
+.boogie{transform-origin:64px 76px;animation:boogie var(--beat) ease-in-out infinite}
+.beanie{transform-origin:64px 33px;animation:hat-bop .43s ease-in-out infinite alternate}
+.pompom{transform-origin:69px 18px;animation:hat-bop .215s ease-in-out infinite alternate}
+.left-flap,.right-flap{animation:flap var(--beat) ease-in-out infinite}
+.right-flap{animation-name:flap-back}
+.left-foot,.right-foot{animation:left-kick var(--beat) ease-in-out infinite}
+.right-foot{animation-name:right-kick}
+.wide-eyes{animation:look var(--beat) steps(1,end) infinite}
+.happy-eyes{animation:grin var(--beat) steps(1,end) infinite}
+.note{animation:float-note .86s ease-out infinite}
+.right-note{animation-delay:-.43s}
+@keyframes shuffle{
+  0%,25%,50%,75%,100%{transform:scale(1.04,.96)}
+  12.5%{transform:translate(6px,-3px) rotate(5deg)}
+  37.5%{transform:translate(-6px,-3px) rotate(-5deg)}
+  62.5%{transform:translateY(-10px) rotate(-4deg)}
+  87.5%{transform:translateY(-12px) rotate(4deg)}
+}
+@keyframes boogie{
+  0%,25%,50%,75%,100%{transform:rotate(0)}
+  12.5%,87.5%{transform:rotate(10deg)}
+  37.5%,62.5%{transform:rotate(-10deg)}
+}
+@keyframes flap{0%,25%,50%,75%,100%{transform:rotate(17deg)}12.5%,62.5%,87.5%{transform:rotate(-84deg)}37.5%{transform:rotate(37deg)}}
+@keyframes flap-back{0%,25%,50%,75%,100%{transform:rotate(17deg)}37.5%,62.5%,87.5%{transform:rotate(-84deg)}12.5%{transform:rotate(37deg)}}
+@keyframes left-kick{
+  0%,25%,50%,75%,100%{transform:translate(50px,106px) rotate(-10deg)}
+  12.5%{transform:translate(33px,88px) rotate(-58deg)}
+  37.5%{transform:translate(47px,106px)}
+  62.5%,87.5%{transform:translate(45px,93px) rotate(-28deg)}
+}
+@keyframes right-kick{
+  0%,25%,50%,75%,100%{transform:translate(78px,106px) rotate(10deg)}
+  37.5%{transform:translate(95px,88px) rotate(58deg)}
+  12.5%{transform:translate(81px,106px)}
+  62.5%,87.5%{transform:translate(83px,93px) rotate(28deg)}
+}
+@keyframes hat-bop{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes look{0%,40%{opacity:1}44%,100%{opacity:0}}
+@keyframes grin{0%,40%{opacity:0}44%,100%{opacity:1}}
+@keyframes float-note{0%{opacity:0;transform:translateY(12px)}25%,60%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+@media(max-height:480px){.entry-gate{overflow-y:auto;place-items:safe center}.penguin{width:68px}.gate-card.is-loading{padding-block:12px}.load-track{margin-top:82px;margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){
+  .penguin *{animation:none!important}.load-fill{transition:none}
+  .left-foot{transform:translate(50px,106px)}.right-foot{transform:translate(78px,106px)}
+  .wide-eyes{opacity:0}.flap{transform:rotate(-75deg)}
+}
 
 </style>
 </head>
@@ -78,41 +120,80 @@ button{font:inherit;cursor:pointer}
    <p id="gateError" class="gate-error" role="alert" aria-live="polite"></p>
    <button type="submit" class="gate-submit" id="gateSubmit">确认进入</button>
   </form>
-  <div id="bellLoader" class="bell-loader" hidden>
-  <svg class="bells" aria-hidden="true" viewBox="0 0 200 136" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="brass"><stop stop-color="#a65312"/><stop offset=".19" stop-color="#df8b24"/><stop offset=".38" stop-color="#ffe68d"/><stop offset=".52" stop-color="#ffce50"/><stop offset=".8" stop-color="#d77918"/><stop offset="1" stop-color="#9d4815"/></linearGradient>
-      <linearGradient id="satin" x2=".25" y2="1"><stop stop-color="#ff7360"/><stop offset=".4" stop-color="#db302e"/><stop offset="1" stop-color="#931530"/></linearGradient>
-      <radialGradient id="clapper" cx=".37" cy=".25" r=".73"><stop stop-color="#fff0ac"/><stop offset=".53" stop-color="#efa330"/><stop offset="1" stop-color="#a44c16"/></radialGradient>
-      <g id="goldBell" stroke="#974818" stroke-linejoin="round" stroke-width="1.6">
-        <circle cy="3" r="7" fill="none" stroke-width="4" stroke="#c07a24"/>
-        <path d="M-32 62Q-21 55-21 32Q-21 8 0 8Q21 8 21 32Q21 55 32 62Z" fill="url(#brass)"/>
-        <path d="M-20 35Q0 29 20 35M-22 49Q0 43 22 49" stroke="#b36118" fill="none"/>
-        <path d="M-20 36Q0 30 20 36M-22 50Q0 44 22 50" stroke="#fff3a1" fill="none"/>
-        <path d="M-13 29Q-12 17-2 15" fill="none" stroke="#fff1b2" stroke-width="4" stroke-linecap="round"/>
-        <path fill="#fff1a3" stroke="none" d="m0 34 1.9 4.6L6 40l-4.1 1.4L0 46l-1.9-4.6L-6 40l4.1-1.4Z"/>
-        <ellipse cy="63" rx="33" ry="9" fill="#7d371e" stroke="#b36319" stroke-width="3"/>
-        <circle cy="65" r="9" fill="url(#clapper)"/>
-        <path d="M-33 64Q-31 55 0 55T33 64Q0 55-33 64" fill="#ffda6c" stroke="#ffdc7c" stroke-width="2"/>
-      </g>
-      <path id="shine" fill="#d19736" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9"/>
-    </defs>
-    <g class="twinkle"><use href="#shine" x="30" y="43"/><use href="#shine" x="164" y="27"/><use href="#shine" x="177" y="82"/><use href="#shine" x="95" y="119"/></g>
-    <g class="bell-pair">
-      <path d="M98 35Q65 65 39 48L45 64 30 70Q71 80 101 42Q123 82 170 66L154 60 158 45Q135 64 98 35Z" fill="url(#satin)" stroke="#9e1823" stroke-width="1.5"/>
-      <g transform="translate(88 40) rotate(25)"><use href="#goldBell"/></g>
-      <g transform="translate(112 40) rotate(-25)"><use href="#goldBell"/></g>
-      <g fill="url(#satin)" stroke="#98142b" stroke-width="1.8" stroke-linejoin="round">
-        <path d="M100 32C68 1 54 7 52 22C47 53 63 54 100 38C132 56 154 50 148 20C145 4 127 7 100 32Z"/>
-        <path d="M96 36Q68 27 59 39Q54 49 77 45L96 38M104 37Q137 24 141 41Q141 52 105 39" fill="#92122b"/>
-        <path d="M93 26Q100 23 107 27Q112 34 107 43Q100 48 92 43Q88 33 93 26Z"/>
-      </g>
-      <path d="M57 24Q60 6 82 23M120 23Q140 7 143 22M96 30L102 29" stroke="#ffaf8a" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-    </g>
-  </svg>
-  <div class="bell-title" id="bellTitle" role="status">正在点亮小屋</div>
-  <div class="bell-track" role="progressbar" aria-label="小屋加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bell-fill"></div></div>
-  <div class="bell-percent" aria-hidden="true">0%</div>
+  <div id="cottageLoader" class="cottage-loader" hidden>
+  <div class="load-title" id="loadTitle" role="status">正在点亮小屋</div>
+  <div class="load-track" role="progressbar" aria-label="小屋加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="load-fill">
+      <svg class="penguin" aria-hidden="true" viewBox="0 0 128 116" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="blueDown" x2=".65" y2="1">
+            <stop stop-color="#deecf1"/><stop offset=".52" stop-color="#afc9db"/><stop offset="1" stop-color="#84a5bf"/>
+          </linearGradient>
+          <linearGradient id="knitPink" x2=".26" y2="1">
+            <stop stop-color="#ffd1bb"/><stop offset=".55" stop-color="#ff9c8a"/><stop offset="1" stop-color="#ec7167"/>
+          </linearGradient>
+          <linearGradient id="wingWhite" x2=".35" y2="1">
+            <stop stop-color="#fffaf1"/><stop offset="1" stop-color="#b5cbdc"/>
+          </linearGradient>
+          <linearGradient id="apricot" x2="0" y2="1">
+            <stop stop-color="#ffdc78"/><stop offset="1" stop-color="#f9a337"/>
+          </linearGradient>
+          <radialGradient id="blush"><stop stop-color="#ff8c79"/><stop offset="1" stop-color="#ffab83" stop-opacity="0"/></radialGradient>
+          <g id="flipper" stroke="#71473b" stroke-width="2.4">
+            <path d="M4-6C16-5 28 5 26 13Q24 22 13 16Q-1 8-3 1" fill="url(#wingWhite)"/>
+            <path d="M9-2Q17 0 21 7" fill="none" stroke="#fff9ed"/>
+          </g>
+          <g id="paddle" stroke="#905032" stroke-width="2.1">
+            <path d="M-9-3C-11-11-5-12-3-10Q1-16 5-10Q13-11 10 0Q6 9-3 6Q-8 4-9-3Z" fill="url(#apricot)"/>
+            <path d="M-6-5Q-7-8-4-7M0-8L1-9" fill="none" stroke="#fff4b1"/>
+          </g>
+          <g id="cheek" stroke="none">
+            <ellipse rx="10" ry="7" fill="url(#blush)"/>
+            <path d="M-4-1L-5 2M0-1L-1 2M4-1L3 2" stroke="#f18672" stroke-width="1.5"/>
+          </g>
+        </defs>
+        <g stroke-width="3" fill="none">
+          <g class="note left-note" stroke="#da7260"><path d="M5 43V30L11 32"/><ellipse cx="2" cy="43" rx="3" ry="2" fill="#da7260"/></g>
+          <g class="note right-note" stroke="#48816d"><path d="M121 43V31L128 29V41"/><path d="M117 44H120M125 42H127" stroke-width="5"/></g>
+        </g>
+        <g class="shuffle" stroke="#744636" stroke-width="2.4">
+          <path d="M35 64C23 91 37 103 64 103S105 92 93 64Z" fill="url(#blueDown)"/>
+          <ellipse cx="64" cy="82" rx="23" ry="17" fill="#fff8ec" stroke="none"/>
+          <g class="boogie">
+            <g transform="translate(38 68) scale(-1 1)"><g class="flap left-flap"><use href="#flipper"/></g></g>
+            <g transform="translate(90 68)"><g class="flap right-flap"><use href="#flipper"/></g></g>
+            <path d="M30 59C25 34 43 21 64 21S103 36 98 59Q97 74 64 75Q31 74 30 59Z" fill="url(#blueDown)"/>
+            <path d="M36 64C33 44 52 32 64 50C76 32 95 44 92 64Q85 72 64 73Q43 72 36 64Z" fill="#fff9ef" stroke="none"/>
+            <use href="#cheek" x="44" y="60"/><use href="#cheek" x="84" y="60"/>
+            <g class="wide-eyes" fill="#402721" stroke="none">
+              <ellipse cx="52" cy="54" rx="3.7" ry="4.4"/><ellipse cx="76" cy="54" rx="3.7" ry="4.4"/>
+              <circle cx="53" cy="52.5" r="1.45" fill="white"/><circle cx="77" cy="52.5" r="1.45" fill="white"/>
+            </g>
+            <path class="happy-eyes" d="M47 55Q51 49 56 55M72 55Q77 49 81 55" stroke="#45271e" stroke-width="3.4" fill="none"/>
+            <path d="M59 57Q64 69 69 57Z" fill="#e87e45" stroke-width="1.8"/>
+            <ellipse cx="64" cy="56.5" rx="6" ry="3.6" stroke="#995622" fill="url(#apricot)" stroke-width="1.8"/>
+            <g class="beanie">
+              <g class="pompom"><circle cx="69" cy="11" r="8" fill="url(#knitPink)"/><path d="M65 9Q67 6 70 7" stroke="#ffe3d4" fill="none"/></g>
+              <path d="M34 32Q41 8 69 11Q88 12 94 32Z" fill="url(#knitPink)"/>
+              <path d="M46 28Q51 15 63 12M65 28L69 13M86 29L81 17" fill="none" stroke="#d67565" stroke-width="1.6"/>
+              <path d="M33 38C26 40 25 30 32 28Q64 20 96 28C103 30 102 40 95 38Q64 31 33 38Z" fill="url(#knitPink)"/>
+              <path d="M32 32Q46 28 66 29" stroke="#ffd5bc" fill="none"/>
+              <path d="M79 22L89 19M76 17L79 22L85 23L81 27L81 32L76 29L71 31L72 26L68 22L74 22Z" fill="#fffaf0" stroke="#a36552" stroke-width="1.6"/>
+            </g>
+            <path d="M30 57Q64 75 98 57Q104 65 97 69Q64 85 31 69Q24 65 30 57Z" fill="#ffcfb2" stroke="#a96048"/>
+            <path d="M33 63Q64 78 95 63" fill="none" stroke="#ffedd7"/>
+            <path d="M63 74Q54 74 53 85L60 88L64 77L69 88L76 84Q73 73 65 74Z" fill="#ffc3a2" stroke="#a96048" stroke-width="1.9"/>
+            <circle cx="64" cy="73" r="4.2" stroke="#a96048" fill="#ffd9bd" stroke-width="1.9"/>
+            <path d="M46 67C41 59 31 66 38 73L45 79Q58 73 54 67Q51 63 46 67Z" fill="#ed7076" stroke="#aa463f" stroke-width="1.9"/>
+            <path d="M40 69Q39 66 42 67" stroke="#ffcec1" fill="none"/>
+          </g>
+        </g>
+        <g class="foot left-foot"><use href="#paddle"/></g>
+        <g class="foot right-foot"><use href="#paddle"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="load-percent" aria-hidden="true">0%</div>
 </div>
 
   <div class="gate-foot">✧ 雪夜小屋 · 生日派对</div>
@@ -150,7 +231,7 @@ window.__VAULT_URLS__ = Object.create(null);
   const extImg = new Image();
   let extLoaded = false;
 
-    const packs={"vault": {"hash": "93be1cf1b6c52af5", "size": 118870}, "room": {"hash": "bbc7b61ebea7b4f0", "size": 270066}, "cast": {"hash": "c6413715eaf14737", "size": 400766}, "snow": {"hash": "3ef7e93ebe971b7f", "size": 124396}, "party": {"hash": "c30d9f0358579dec", "size": 318859}, "album": {"hash": "c311332fd75c4082", "size": 492765}}, credentials={"salt": "gLrD6r3UGxtv/yViVfP3OQ==", "iterations": 180000, "keys": ["Bjr2aR7AIgNKl750+Xj6xRZdU6H5OznSwWAcYOh5AkekmCJUoaLNzKt//ompDOb2thlosIcqA9pvqrPh", "FrWcw1/eGyr4clySldQPcclqSFx75ruhsU2MlZWsT9GxrIPXQXMBBvd9IFC1Tm4EWp5AR87qn3n8BASE"]};
+    const packs={"vault": {"hash": "fb74697d2629bbb3", "size": 122205}, "room": {"hash": "3dda469d88cf0b66", "size": 270066}, "cast": {"hash": "ceed7aadeab16976", "size": 400766}, "snow": {"hash": "5f46b85d5f178785", "size": 124396}, "party": {"hash": "2cad0add092e9b7b", "size": 318859}, "album": {"hash": "3e2643a04818ac83", "size": 492765}}, credentials={"salt": "Fm/YNR31CoHQcKZoISpztw==", "iterations": 180000, "keys": ["yr7E2IoBRcQ4zthcp5btmqh7xeEVLyznMwwENvSZi6f/G78nqdAs26XYvPhjk7iBrz8Vo3+PjOlBNxqa", "RTKc4sRXx0yB+8meYsAjrrgrUgFzmhED4wCihFI4kEgkgpIIHrRnvWNTVACOsLglUnOvR+MJt4OckMBh"]};
   const normalize=raw=>String(raw||'').normalize('NFKC').trim()
     .replace(/日$/,'').replace(/[月。·\s/-]+/g,'.').replace(/^(\d\d)(\d\d)$/,'$1.$2');
   const invite=location.hash.slice(1);
@@ -161,16 +242,16 @@ window.__VAULT_URLS__ = Object.create(null);
     form.style.display='none';return;
   }
 
-  const loader=document.getElementById('bellLoader');
+  const loader=document.getElementById('cottageLoader');
   const initial=['vault','room','cast','snow'];
   const bytes=Object.create(null), requests=new Map(), decoded=new Map();
   const total=initial.reduce((sum,id)=>sum+packs[id].size,0);
   let contentKey=null;
   function progress(n,label){
-    loader.querySelector('.bell-track').setAttribute('aria-valuenow',n);
-    loader.querySelector('.bell-fill').style.width=n+'%';
-    loader.querySelector('.bell-percent').textContent=n+'%';
-    if(label)document.getElementById('bellTitle').textContent=label;
+    loader.querySelector('.load-track').setAttribute('aria-valuenow',n);
+    loader.querySelector('.load-fill').style.width=n+'%';
+    loader.querySelector('.load-percent').textContent=n+'%';
+    if(label)document.getElementById('loadTitle').textContent=label;
   }
   function received(id,n){
     bytes[id]=n;
@@ -268,7 +349,7 @@ window.__VAULT_URLS__ = Object.create(null);
       loadPack('album').catch(()=>{});
     }catch(err){
       if(document.querySelector('#game')){
-        document.getElementById('bellTitle').textContent='加载中断，请刷新重试';
+        document.getElementById('loadTitle').textContent='加载中断，请刷新重试';
         return;
       }
       resetGate('小屋加载中断，请检查网络后重新进入。');
