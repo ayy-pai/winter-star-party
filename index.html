@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#193b34">
+<title>雪夜生日派对 · 21</title>
+<style id="gateBaseStyle">
+:root{color-scheme:dark;--paper:#f5e9ce;--gold:#e8c78a}
+*{box-sizing:border-box}
+body{margin:0;background:#112b26;color:var(--paper);font-family:'Microsoft YaHei','PingFang SC',sans-serif;min-height:100dvh}
+body.gate-locked{overflow:hidden}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.entry-gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 24%,#2d5245 0%,#14302a 58%,#0c201c 100%);transition:opacity .75s ease .32s}
+.entry-gate.entering{opacity:0;pointer-events:none}
+.gate-card{position:relative;z-index:3;width:min(410px,calc(100vw - 32px));padding:32px 30px 26px;border-radius:16px;text-align:center;color:#58422f;background:radial-gradient(ellipse at 12% 8%,#f4c8ba36,transparent 62%),#fff6e7;border:1px solid #cfa973;box-shadow:0 28px 90px rgba(0,0,0,.52),0 0 0 6px rgba(232,199,138,.08);transition:opacity .4s ease,transform .4s ease}
+.gate-card.fade-out{opacity:0;transform:scale(.96);pointer-events:none}
+.gate-card::before{content:'';position:absolute;inset:9px;border:1px solid #c9ac7c52;border-radius:10px;pointer-events:none}
+.gate-card.shake{animation:gate-shake .36s ease}
+.gate-crest{font:34px Georgia,serif;color:#b89056;margin:0 0 6px}
+.gate-eyebrow{font:9.5px Georgia,serif;letter-spacing:3px;color:#9f8763;margin-bottom:14px}
+.gate-card h2{font:24px Georgia,'Songti SC','SimSun',serif;letter-spacing:2px;color:#553f2c;margin:0 0 14px;font-weight:500}
+.gate-question{font-size:14px;line-height:1.9;color:#6f5741;margin:0 0 20px;text-wrap:balance}
+.gate-form{position:relative;z-index:1}
+.gate-input{display:block;width:100%;padding:12px 14px;border-radius:8px;border:1px solid #ccb185;background:#fffdf8;color:#523c2a;font:15px 'Microsoft YaHei','PingFang SC',sans-serif;text-align:center;letter-spacing:2px;outline:none;transition:border-color .18s,box-shadow .18s}
+.gate-input:focus{border-color:#466b54;box-shadow:0 0 0 3px rgba(70,107,84,.18)}
+.gate-input::placeholder{color:#b6a284;letter-spacing:1px;font-size:13px}
+.gate-error{min-height:22px;margin:9px 0 10px;font-size:12px;color:#b54e45;letter-spacing:.4px}
+.gate-submit{display:block;width:100%;padding:12px 18px;border:1px solid #3c5f48;border-radius:8px;background:#355a45;color:#fff3d6;font-size:13.5px;letter-spacing:2px;transition:background .18s}
+.gate-submit:hover:not(:disabled){background:#436e55}
+.gate-submit:disabled{opacity:.65;cursor:wait}
+.gate-foot{margin-top:20px;padding-top:14px;border-top:1px solid #d5bf9952;font-size:10.5px;color:#a58e6b;letter-spacing:1.2px}
+.gate-arrival{position:fixed;inset:0;z-index:2;opacity:0;background:#0c1a30;overflow:hidden;transition:opacity .85s ease,transform 1.05s cubic-bezier(.32,.02,.24,1)}
+.gate-arrival.visible{opacity:1}
+.gate-arrival.entering{transform:scale(1.62)}
+.gate-arrival-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gate-warm-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,232,182,.95) 0%,rgba(255,212,140,.72) 55%,rgba(255,196,118,.45) 100%);transition:opacity .75s ease .18s;z-index:4}
+.gate-arrival.entering .gate-warm-flash{opacity:1}
+.gate-door-btn{position:absolute;transform:translate(-50%,-50%);z-index:3;border:2px solid rgba(255,222,150,.68);border-radius:10px 10px 4px 4px;background:radial-gradient(circle at 50% 50%,rgba(255,222,146,.22),rgba(255,198,108,.05));box-shadow:0 0 26px rgba(255,204,114,.52),inset 0 0 18px rgba(255,226,162,.32);cursor:pointer;transition:transform .22s ease,background .22s ease,box-shadow .22s ease;animation:door-pulse 2.4s ease-in-out infinite}
+.gate-door-btn:hover,.gate-door-btn:focus-visible{background:radial-gradient(circle at 50% 50%,rgba(255,230,168,.38),rgba(255,202,112,.14));box-shadow:0 0 38px rgba(255,216,132,.85),inset 0 0 24px rgba(255,238,186,.45);transform:translate(-50%,-50%) scale(1.04)}
+.gate-door-btn:focus:not(:focus-visible){outline:none}
+.gate-door-tag{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:20px;background:rgba(20,44,38,.86);border:1px solid rgba(242,208,142,.72);color:#fff2d4;font-size:12px;letter-spacing:1.2px;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none}
+.gate-arrival.entering .gate-door-btn{opacity:0;transition:opacity .25s ease}
+@keyframes door-pulse{0%,100%{box-shadow:0 0 22px rgba(255,204,114,.42),inset 0 0 14px rgba(255,226,162,.25)}50%{box-shadow:0 0 36px rgba(255,216,134,.78),inset 0 0 22px rgba(255,236,182,.42)}}
+@keyframes gate-shake{0%,100%{transform:translateX(0)}22%{transform:translateX(-8px)}48%{transform:translateX(7px)}72%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="gate-locked">
+<section id="entryGate" class="entry-gate" role="dialog" aria-modal="true" aria-labelledby="gateHeading">
+ <div class="gate-card" id="gateCard">
+  <div class="gate-crest" aria-hidden="true">✧</div>
+  <div class="gate-eyebrow">DECEMBER 25 · TWENTY ONE</div>
+  <h2 id="gateHeading">推开小屋的门之前</h2>
+  <p class="gate-question">这场圣诞生日派对在几月几日？</p>
+  <form id="gateForm" class="gate-form" autocomplete="off">
+   <label class="sr-only" for="gateAnswer">请输入圣诞节的日期</label>
+   <input id="gateAnswer" class="gate-input" type="text" inputmode="decimal" placeholder="格式如：1.1" autocomplete="off" spellcheck="false" required>
+   <p id="gateError" class="gate-error" role="alert" aria-live="polite"></p>
+   <button type="submit" class="gate-submit" id="gateSubmit">确认进入</button>
+  </form>
+  <div class="gate-foot">✧ 雪夜小屋 · 生日派对</div>
+ </div>
+ <div class="gate-arrival hidden" id="gateArrival">
+  <canvas class="gate-arrival-canvas" id="gateArrivalCanvas" aria-hidden="true"></canvas>
+  <button type="button" class="gate-door-btn" id="gateDoorBtn" aria-label="点击小屋的门进入生日小屋">
+   <span class="gate-door-tag">✦ 点击木门，进入小屋 ✦</span>
+  </button>
+  <div class="gate-warm-flash" aria-hidden="true"></div>
+ </div>
+</section>
+<script>
+'use strict';
+window.cottageUnlocked = false;
+window.__VAULT_URLS__ = Object.create(null);
+
+(function () {
+  const gate = document.getElementById('entryGate');
+  const card = document.getElementById('gateCard');
+  const form = document.getElementById('gateForm');
+  const input = document.getElementById('gateAnswer');
+  const errorEl = document.getElementById('gateError');
+  const submitBtn = document.getElementById('gateSubmit');
+  const arrival = document.getElementById('gateArrival');
+  const arrivalCanvas = document.getElementById('gateArrivalCanvas');
+  const doorBtn = document.getElementById('gateDoorBtn');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let vaultBufferPromise = null;
+  let stage = 'password';
+  let unlockedTitle = '生日小屋 · 21';
+  let rafId = null, lastTime = 0, elapsed = 0, smokeSpawn = 0;
+  let flakes = [], smokes = [];
+  let doorPos = { x: window.innerWidth * 0.36, y: window.innerHeight * 0.78 };
+  const extImg = new Image();
+  let extLoaded = false;
+
+  const normalize = raw => String(raw || '').trim().replace(/^1225$/, '12.25').replace(/[。．·\s]+/g, '.');
+
+  const invite = location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]{27}$/.test(invite)) {
+    document.getElementById('gateHeading').textContent='请使用完整的邀请链接';
+    card.querySelector('.gate-question').textContent='链接末尾的邀请信息不完整，请从原消息重新打开。';
+    form.hidden=true;
+    form.style.display='none';
+    return;
+  }
+
+  function fetchVault() {
+    if (!vaultBufferPromise) {
+      vaultBufferPromise = fetch('vault.bin?v=aec7780c7a', { cache: 'no-cache' }).then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.arrayBuffer();
+      }).catch(err=>{vaultBufferPromise=null; throw err;});
+    }
+    return vaultBufferPromise;
+  }
+
+  async function decryptVault(password) {
+    const buf = await fetchVault();
+    const view = new DataView(buf);
+    if (buf.byteLength < 36) throw new Error('Invalid vault');
+    const magic = String.fromCharCode(view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3));
+    if (magic !== 'BGV1') throw new Error('Invalid vault header');
+    const iterations = view.getUint32(4, false);
+    const salt = new Uint8Array(buf, 8, 16);
+    const nonce = new Uint8Array(buf, 24, 12);
+    const ciphertext = new Uint8Array(buf, 36);
+
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, aesKey, ciphertext);
+    const pView = new DataView(plainBuf);
+    const jsonLen = pView.getUint32(0, false);
+    const manifest = JSON.parse(new TextDecoder().decode(new Uint8Array(plainBuf, 4, jsonLen)));
+    const blobStart = 4 + jsonLen;
+
+    for (const file of manifest.files) {
+      const slice = new Uint8Array(plainBuf, blobStart + file.offset, file.length);
+      window.__VAULT_URLS__[file.path] = URL.createObjectURL(new Blob([slice], { type: file.mime }));
+    }
+    return manifest;
+  }
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    input.focus();
+    input.select();
+  }
+
+  function mountCottage(manifest) {
+    unlockedTitle = manifest.unlockedTitle || document.title;
+    const styleEl = document.createElement('style');
+    styleEl.textContent = manifest.css;
+    document.head.appendChild(styleEl);
+
+    const tmp = document.createElement('div');
+    tmp.innerHTML = manifest.html;
+    while (tmp.firstChild) {
+      document.body.appendChild(tmp.firstChild);
+    }
+    const bgNodes = [...document.querySelectorAll('body>header,body>main,body>.intro,body>.story-status,body>.footer')];
+    bgNodes.forEach(n => { n.inert = true; });
+
+    // Load cottage scripts in exact order in global scope
+    for (const item of manifest.scripts) {
+      const s = document.createElement('script');
+      s.textContent = item.code;
+      document.body.appendChild(s);
+    }
+  }
+
+  function initArrivalParticles(w, h) {
+    flakes = [];
+    const count = reducedMotion ? 30 : 95;
+    for (let i = 0; i < count; i++) {
+      const layer = i % 3;
+      flakes.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: layer === 0 ? 1.2 + Math.random() : layer === 1 ? 2.1 + Math.random() * 1.4 : 3.2 + Math.random() * 2,
+        vy: layer === 0 ? 18 + Math.random() * 14 : layer === 1 ? 34 + Math.random() * 20 : 52 + Math.random() * 24,
+        vx: -7 - Math.random() * 10, sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.6 + Math.random() * 1.1, swayAmp: layer === 0 ? 9 : layer === 1 ? 16 : 24,
+        alpha: layer === 0 ? 0.45 : layer === 1 ? 0.72 : 0.9
+      });
+    }
+    smokes = [];
+    for (let i = 0; i < 14; i++) {
+      smokes.push({
+        age: i * 0.45, life: 6.8, dx: (Math.random() - 0.5) * 6,
+        drift: 16 + Math.random() * 14, rise: 30 + Math.random() * 10,
+        baseR: 10 + Math.random() * 6, wobble: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function renderArrival(dt) {
+    const c = arrivalCanvas;
+    const ctx = c.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth, h = window.innerHeight;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#0c1a30';
+    ctx.fillRect(0, 0, w, h);
+
+    let drawX = 0, drawY = 0, drawW = w, drawH = h;
+    if (extLoaded) {
+      const iw = extImg.naturalWidth, ih = extImg.naturalHeight;
+      const scale = Math.max(w / iw, h / ih);
+      drawW = iw * scale; drawH = ih * scale;
+      const focusX = w < h ? 0.34 : 0.5;
+      drawX = (w - drawW) * focusX;
+      drawY = (h - drawH) * 0.68;
+      ctx.drawImage(extImg, drawX, drawY, drawW, drawH);
+    }
+    const toScreen = (nx, ny) => ({ x: drawX + nx * drawW, y: drawY + ny * drawH });
+
+    const dCenter = toScreen(0.358, 0.795);
+    const dW = Math.max(66, drawW * 0.082);
+    const dH = Math.max(104, drawH * 0.215);
+    doorPos = dCenter;
+    doorBtn.style.left = dCenter.x.toFixed(1) + 'px';
+    doorBtn.style.top = dCenter.y.toFixed(1) + 'px';
+    doorBtn.style.width = dW.toFixed(1) + 'px';
+    doorBtn.style.height = dH.toFixed(1) + 'px';
+
+    const pulse = reducedMotion ? 0.5 : (0.5 + 0.5 * Math.sin(elapsed * 2.1));
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const spots = [
+      { nx: 0.358, ny: 0.79, r: 0.13, a: 0.24 + pulse * 0.14 },
+      { nx: 0.56, ny: 0.76, r: 0.15, a: 0.18 + pulse * 0.08 },
+      { nx: 0.70, ny: 0.76, r: 0.11, a: 0.15 + pulse * 0.06 },
+      { nx: 0.29, ny: 0.73, r: 0.09, a: 0.20 + pulse * 0.10 }
+    ];
+    for (const s of spots) {
+      const p = toScreen(s.nx, s.ny);
+      const rad = Math.max(drawW, drawH) * s.r;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+      g.addColorStop(0, 'rgba(255,216,132,' + s.a.toFixed(3) + ')');
+      g.addColorStop(0.55, 'rgba(255,184,96,' + (s.a * 0.42).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,160,70,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    const chimney = toScreen(0.674, 0.362);
+    if (!reducedMotion) {
+      smokeSpawn += dt;
+      if (smokeSpawn >= 0.36) {
+        smokeSpawn = 0;
+        smokes.push({
+          age: 0, life: 6.8, dx: (Math.random() - 0.5) * 6,
+          drift: 16 + Math.random() * 14, rise: 30 + Math.random() * 11,
+          baseR: 10 + Math.random() * 6, wobble: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    for (let i = smokes.length - 1; i >= 0; i--) {
+      const s = smokes[i];
+      if (!reducedMotion) s.age += dt;
+      if (s.age >= s.life) { smokes.splice(i, 1); continue; }
+      const t = s.age / s.life;
+      const sx = chimney.x + s.dx + s.drift * s.age * 0.65 + Math.sin(s.age * 1.1 + s.wobble) * 16 * t;
+      const sy = chimney.y - s.rise * s.age * 0.92;
+      const sr = (s.baseR + t * 44) * (drawW / 1440);
+      const alpha = Math.sin(Math.min(1, t / 0.18) * Math.PI * 0.5) * Math.pow(1 - t, 1.35) * 0.28;
+      const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, Math.max(4, sr));
+      sg.addColorStop(0, 'rgba(244,238,228,' + alpha.toFixed(3) + ')');
+      sg.addColorStop(0.6, 'rgba(220,226,238,' + (alpha * 0.45).toFixed(3) + ')');
+      sg.addColorStop(1, 'rgba(200,214,235,0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(sx, sy, Math.max(4, sr), 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.save();
+    for (const f of flakes) {
+      if (!reducedMotion) {
+        f.sway += f.swaySpeed * dt;
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(f.sway) * f.swayAmp) * dt;
+        if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+        if (f.x < -15) f.x = w + 10;
+        if (f.x > w + 15) f.x = -10;
+      }
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function arrivalLoop(now) {
+    if (stage !== 'door' && stage !== 'entering') return;
+    const dt = Math.min((now - lastTime) / 1000, 0.05) || 0;
+    lastTime = now;
+    elapsed += dt;
+    renderArrival(dt);
+    rafId = requestAnimationFrame(arrivalLoop);
+  }
+
+  function showExteriorDoor() {
+    stage = 'door';
+    extImg.src = window.__VAULT_URLS__['assets/snowy-cottage-exterior.webp'];
+    extImg.decode().then(() => { extLoaded = true; }).catch(() => {});
+    initArrivalParticles(window.innerWidth, window.innerHeight);
+    elapsed = 0; smokeSpawn = 0; lastTime = performance.now();
+
+    card.classList.add('fade-out');
+    arrival.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => arrival.classList.add('visible'));
+    });
+    setTimeout(() => {
+      card.classList.add('hidden');
+      doorBtn.focus({ preventScroll: true });
+    }, reducedMotion ? 80 : 420);
+    arrivalLoop(performance.now());
+  }
+
+  function enterCottage() {
+    if (stage !== 'door') return;
+    stage = 'entering';
+    doorBtn.disabled = true;
+    arrival.style.transformOrigin = doorPos.x.toFixed(1) + 'px ' + doorPos.y.toFixed(1) + 'px';
+    arrival.classList.add('entering');
+    gate.classList.add('entering');
+
+    window.cottageUnlocked = true;
+    document.title = unlockedTitle;
+    document.querySelectorAll('body>header,body>main,body>.intro,body>.story-status,body>.footer').forEach(n => { n.inert = false; });
+    document.body.classList.remove('gate-locked');
+    if (typeof music !== 'undefined' && music.enabled) music.play();
+
+    setTimeout(() => {
+      stage = 'done';
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      gate.classList.add('hidden');
+      if (typeof canvas !== 'undefined') canvas.focus({ preventScroll: true });
+    }, reducedMotion ? 120 : 1080);
+  }
+
+  doorBtn.addEventListener('click', enterCottage);
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (stage !== 'password') return;
+    const val = normalize(input.value);
+    if (!val) { showError('请先输入答案哦（格式如 1.1）'); return; }
+    submitBtn.disabled = true;
+    submitBtn.textContent = '正在核对…';
+    try {
+      const manifest = await decryptVault(invite + ':' + val);
+      mountCottage(manifest);
+      showExteriorDoor();
+    } catch (_) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '确认进入';
+      showError(!vaultBufferPromise?'加载失败，请检查网络后再试。':'再想想圣诞节的日期吧（格式如 1.1）');
+    }
+  });
+
+  input.addEventListener('input', () => {
+    if (errorEl.textContent) errorEl.textContent = '';
+  });
+
+  // Pre-fetch encrypted blob quietly in background
+  fetchVault().catch(() => {});
+  requestAnimationFrame(() => input.focus({ preventScroll: true }));
+})();
+</script>
+</body>
+</html>
