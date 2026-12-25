@@ -101,6 +101,7 @@ window.__VAULT_URLS__ = Object.create(null);
   const normalize = raw => String(raw || '').trim().replace(/^1225$/, '12.25').replace(/[。．·\s]+/g, '.');
 
   const invite = location.hash.slice(1);
+  window.addEventListener('hashchange',()=>location.reload());
   if (!/^[A-Za-z0-9_-]{27}$/.test(invite)) {
     document.getElementById('gateHeading').textContent='请使用完整的邀请链接';
     card.querySelector('.gate-question').textContent='链接末尾的邀请信息不完整，请从原消息重新打开。';
@@ -109,18 +110,32 @@ window.__VAULT_URLS__ = Object.create(null);
     return;
   }
 
+  let loadingLabel='正在准备小屋…';
   function fetchVault() {
     if (!vaultBufferPromise) {
-      vaultBufferPromise = fetch('vault.bin?v=aec7780c7a', { cache: 'no-cache' }).then(r => {
+      vaultBufferPromise = fetch('vault.bin?v=aec7780c7a', { cache: 'no-cache' }).then(async r => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.arrayBuffer();
-      }).catch(err=>{vaultBufferPromise=null; throw err;});
+        if (!r.body || !r.body.getReader) return r.arrayBuffer();
+        const reader=r.body.getReader(), total=Number(r.headers.get('content-length'));
+        const chunks=[];
+        let received=0;
+        for (;;) {
+          const {value,done}=await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received+=value.byteLength;
+          loadingLabel='正在加载小屋 · '+(total ? Math.min(100,Math.floor(received/total*100))+'%' : (received/1048576).toFixed(1)+' MB');
+          if (submitBtn.disabled) submitBtn.textContent=loadingLabel;
+        }
+        return new Blob(chunks).arrayBuffer();
+      }).catch(err=>{vaultBufferPromise=null; loadingLabel='正在重新加载…'; throw err;});
     }
     return vaultBufferPromise;
   }
 
   async function decryptVault(password) {
     const buf = await fetchVault();
+    submitBtn.textContent = '正在核对…';
     const view = new DataView(buf);
     if (buf.byteLength < 36) throw new Error('Invalid vault');
     const magic = String.fromCharCode(view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3));
@@ -365,7 +380,8 @@ window.__VAULT_URLS__ = Object.create(null);
     const val = normalize(input.value);
     if (!val) { showError('请先输入答案哦（格式如 1.1）'); return; }
     submitBtn.disabled = true;
-    submitBtn.textContent = '正在核对…';
+    submitBtn.textContent = loadingLabel;
+    errorEl.textContent = '';
     try {
       const manifest = await decryptVault(invite + ':' + val);
       mountCottage(manifest);
@@ -373,7 +389,8 @@ window.__VAULT_URLS__ = Object.create(null);
     } catch (_) {
       submitBtn.disabled = false;
       submitBtn.textContent = '确认进入';
-      showError(!vaultBufferPromise?'加载失败，请检查网络后再试。':'再想想圣诞节的日期吧（格式如 1.1）');
+      if(!vaultBufferPromise) submitBtn.textContent='重新加载';
+      showError(!vaultBufferPromise?'未能加载小屋，请检查网络后点按钮重试。':'再想想圣诞节的日期吧（格式如 1.1）');
     }
   });
 
